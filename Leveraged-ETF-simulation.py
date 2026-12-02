@@ -33,7 +33,7 @@ print(100*cagr_leveraged.mean(), 100*cagr_leveraged.std())
 plt.hist(100*cagr_leveraged, bins=100, color='grey')
 plt.xlabel('CAGR (%)')
 plt.ylabel('Count')
-plt.title('Nasdaqx2 ETF QQQ simulation with Student-distributed daily log returns')
+plt.title('Nasdaqx2 ETF LQQ simulation with Student-distributed daily log returns')
 plt.show()
 
 #===========================================================================
