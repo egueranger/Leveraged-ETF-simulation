@@ -1,23 +1,25 @@
 # Leveraged-ETF-simulation
 
-## Introduction
+## Introduction and motivation
 This codes simulates a leveraged index ETF behavior like Nasdaq2x QQQ whose daily log returns is Student-distributed. The idea is to take care of the heavy-tail behavior in the possibility to impact long-term performance. Parameters are estimated with historical data.
 
-A leveraged index ETF is a derivative whose daily relative return is equal to the daily relative return of the index multiplied by the leverage.
+A 2x leveraged index ETF is a derivative whose daily relative return is equal to the daily relative return of the index multiplied by two. For example, if the market drops by 20 % in a day, my ETF drops by 40 %. Otherwise, if the market rises by 25 % in a day, my ETF rises by 50 %. At the end of the day the position is liquidated and leverage is adapted to keep a 1:1 ratio between equities and loans, i.e. a x2 leverage. If the index rises we need to borrow more, otherwise we need to refund to stay on a 2x leverage.
 
-$$\int_0^{+\infty}f(t)e^{-st}dt = L(s)$$
+Note that if both of the previous example days happen in a row, an investor who has invested 100 in a non-leveraged index ETF will see the position drop to 75 and then return to 100, while an investor who has invested 100 in the leveraged ETF will see the position drop to 50 and then going to 90. The index reachs the same level after two days but the leveraged ETF lost 10 % just because of the volatility. This phenomenon is called as \textbf{bêta-slippage}, when the long-term performance of a derivative product level can derive from the underlying index level.
 
-## Features
+One can understand formally this idea with a stochastic calculus point of view. We assume the index $$(S_t)_{t\geq0}$$ satisfies the SDE
+$$\frac{dS_t}{S_t} = r\mathrm{d}t+\sigma\mathrm{d}B_t,$$
+where $$r$$ is the average daily return, $$\sigma$$ is the daily volatility and $$(B_t)_{t\geq0}$$ is a standard brownian motion on the filtered probability space $$\left(\Omega, \mathcal{F}, \left(\mathcal{F}_t\right)_{t\geq0}, \mathbb{P}\right)$$ 
+
+## Features and hypothesis
 
 - **Student-distributed log returns** : we know that daily log returns are actually not Gaussian but heavy-tailed for huge variations. The Student distribution fits very well since it seems like a bell curve for small variations and like a Pareto tail for important variations.
 - **Independant days** : we assume market days are independent. We know it is empirically false according to recent rough volatility models. But it is enough to understand how fat-tailed drops can impact long-term performance.
-
----
+- **Monte-Carlo simulation** : we run the simulation for several index trajectories and compute for each of then the Counpound Annual Global Return (CAGR)
 
 ## Parameters and code structure
 
 ```python
-
 return_daily_mean = 0.000527886843851723 # Daily index return
 vol_daily = 0.016305953392414294 # Daily index volatility
 exponent = 3 # Tail exponent
@@ -26,6 +28,10 @@ nsims = 1000
 ndays = 40*252
 
 leverage = 2
+```
 
-def student(shape:int, scale:float=1.0, loc:float=0.0, size:int=1)->np.ndarray:
+## Outputs and comments
+```python
+20.48670888474981 4.966233907939555
+32.85464736530946 23.980428554511516
 ```
