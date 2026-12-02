@@ -9,8 +9,19 @@ Note that if both of the previous example days happen in a row, an investor who 
 
 One can understand formally this idea with a stochastic calculus point of view. We assume the index $(S_t)_{t\geq0}$ satisfies the Stochastic Differential Equation (SDE)
 $$\frac{dS_t}{S_t} = r\mathrm{d}t+\sigma\mathrm{d}B_t,$$
-where $r$ is the average daily return, $\sigma$ is the daily volatility and $(B_t)_{t\geq0}$ is a standard brownian motion on the filtered probability space
-$$\left(\Omega, \mathcal{F}, \left(\mathcal{F}_t\right)_{t\geq 0}, \mathbb{P}\right).$$
+where $r$ is the average daily return, $\sigma$ is the daily volatility and $(B_t)_{t\geq0}$ is a standard brownian motion on the filtered probability space $\left(\Omega, \mathcal{F}, \left(\mathcal{F}_t\right)_{t\geq 0}, \mathbb{P}\right)$.
+Hence the Lx-leveraged ETF share price $(X_t)_{t\geq0}$ satisfies the SDE
+$$\frac{dS_t}{S_t} = Lr\mathrm{d}t+L\sigma\mathrm{d}B_t,$$
+and according Itô's lemma
+$$d\log S_t = \left(Lr-L^2\frac{\sigma^2}{2}\right)t + L\sigma B_t.$$
+The expectation of the semimartingale $(\log S_t)_{t\geq0}$ is then driven by the drift
+$$\left(Lr-L^2\frac{\sigma^2}{2}\right)t.$$
+We can easily see that the coefficient is not linear in $L$ but quadratic and if $L$ is too big
+$$Lr-L^2\frac{\sigma^2}{2} < 0,$$
+and
+$$X_t \underbset{\underest{t\to+\infty}{\longrightarrow}}{a.s.} 0.$$
+
+The expectation does not depend on the volatility but the limit does. We can interpret the $L\sigma^2/2$ as a bêta-slippage term : the drift and the limit of the semimartingale depends on the volatility. 
 
 ## Features and hypothesis
 
