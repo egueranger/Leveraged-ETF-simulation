@@ -12,7 +12,7 @@ $$\frac{dS_t}{S_t} = r\mathrm{d}t+\sigma\mathrm{d}B_t,$$
 where $r$ is the average daily return, $\sigma$ is the daily volatility and $(B_t)_{t\geq0}$ is a standard Brownian motion on the filtered probability space $\left(\Omega, \mathcal{F}, \left(\mathcal{F}_t\right)_{t\geq 0}, \mathbb{P}\right)$.
 Hence the Lx-leveraged ETF share price $(X_t)_{t\geq0}$ satisfies the SDE
 $$\frac{dX_t}{X_t} = Lr\mathrm{d}t+L\sigma\mathrm{d}B_t,$$
-and according Itô's lemma
+and according to Itô's lemma
 $$d\log S_t = \left(Lr-L^2\frac{\sigma^2}{2}\right)\mathrm{d}t + L\sigma \mathrm{d}B_t.$$
 The expectation of the semimartingale $(\log S_t)_{t\geq0}$ is then driven by the drift
 $$\left(Lr-L^2\frac{\sigma^2}{2}\right)t.$$
