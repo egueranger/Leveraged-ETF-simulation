@@ -1,7 +1,7 @@
 # Leveraged-ETF-simulation
 
 ## Introduction and motivation
-This code simulates a leveraged index ETF behavior like Nasdaq2x QQQ whose daily log returns is Student-distributed. The idea is to care about the heavy-tail behavior in the possibility to impact long-term performance. Parameters are estimated with historical data.
+This code simulates a leveraged index ETF behavior like Nasdaq2x LQQ whose daily log returns is Student-distributed. The idea is to care about the heavy-tail behavior in the possibility to impact long-term performance. Parameters are estimated with historical data.
 
 A 2x leveraged index ETF is a derivative whose daily relative return is equal to the daily relative return of the index multiplied by two. For example, if the market drops by 20 % in a day, my ETF drops by 40 %. If the market rises by 25 % in a day, my ETF rises by 50 %. At the end of the day the position is liquidated and leverage is adapted to keep a 1:1 ratio between equities and loans, i.e. a x2 leverage. If the index rises we need to borrow more, otherwise we need to refund to stay on a 2x leverage.
 
