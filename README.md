@@ -27,6 +27,7 @@ The expectation does not depend on the volatility but the limit does. We can int
 
 - **Student-distributed log returns** : we know that daily log returns are actually not Gaussian but heavy-tailed for huge variations. The Student distribution fits very well since it seems like a bell curve for small variations and like a Pareto tail for important variations.
 - **Independent days** : we assume market days are independent. We know it is empirically false according to recent rough volatility models. But it is enough to understand how fat-tailed drops can impact long-term performance.
+- **No fees** : we consider there is no fee on the derivative. Further order, broker fees and market spread, investing with a 2x leveraged ETF implies to borrow money at a certain rate including the risk-free rate and the risk premium related to the ETF fund credit risk -practically quite low. Practically, a leveraged ETF can cost several percents per year.
 - **Monte-Carlo simulation** : we run the simulation for several index trajectories and compute for each of them the Compound Annual Global Return (CAGR)
 
 ## Parameters and code structure
