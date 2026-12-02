@@ -7,9 +7,9 @@ A 2x leveraged index ETF is a derivative whose daily relative return is equal to
 
 Note that if both of the previous example days happen in a row, an investor who has invested 100 in a non-leveraged index ETF will see the position drop to 75 and then return to 100, while an investor who has invested 100 in the leveraged ETF will see the position drop to 50 and then going to 90. The index reachs the same level after two days but the leveraged ETF lost 10 % just because of the volatility. This phenomenon is called as \textbf{bêta-slippage}, when the long-term performance of a derivative product level can derive from the underlying index level.
 
-One can understand formally this idea with a stochastic calculus point of view. We assume the index $(S_t)_{t\geq0}$ satisfies the SDE
+One can understand formally this idea with a stochastic calculus point of view. We assume the index $(S_t)_{t\geq0}$ satisfies the Stochastic Differential Equation (SDE)
 $$\frac{dS_t}{S_t} = r\mathrm{d}t+\sigma\mathrm{d}B_t,$$
-where $$r$$ is the average daily return, $$\sigma$$ is the daily volatility and $$(B_t)_{t\geq0}$$ is a standard brownian motion on the filtered probability space $$\left(\Omega, \mathcal{F}, \left(\mathcal{F}_t\right)_{t\geq0}, \mathbb{P}\right)$$ 
+where $r$ is the average daily return, $\sigma$ is the daily volatility and $(B_t)_{t\geq0}$ is a standard brownian motion on the filtered probability space $\left(\Omega, \mathcal{F}, \left(\mathcal{F}_t\right)_{t\geq0}, \mathbb{P}\right)$.
 
 ## Features and hypothesis
 
