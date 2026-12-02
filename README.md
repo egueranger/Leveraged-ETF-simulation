@@ -11,8 +11,7 @@ One can understand formally this idea with a stochastic calculus point of view. 
 
 $$\frac{dS_t}{S_t} = r\mathrm{d}t+\sigma\mathrm{d}B_t,$$
 
-where $r$ is the average daily return, $\sigma$ is the daily volatility and $(B_t)_{t\geq0}$ is a standard brownian motion on the filtered probability space 
-$$\left(\Omega, \mathcal{F}, \left(\mathcal{F}_t \right)_{t\geq 0}, \mathbb{P} \right).$$
+where $r$ is the average daily return, $\sigma$ is the daily volatility and $(B_t)_{t\geq0}$ is a standard brownian motion on the filtered probability space $\left(\Omega, \mathcal{F}, \left(\mathcal{F}_t \right)_{t\geq 0}, \mathbb{P} \right)$.
 
 ## Features and hypothesis
 
