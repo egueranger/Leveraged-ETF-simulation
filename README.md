@@ -47,3 +47,8 @@ leverage = 2
 20.48670888474981 4.966233907939555
 32.85464736530946 23.980428554511516
 ```
+
+The initial index provides a quality 20 % per year return with a 5 % standard deviation which represents uncertainty on long-term economic growth.
+Even if the average CAGR of the 2x-leveraged ETF is 12 % higher the uncertainty is much bigger and there is a certain probability to lose all one's capital in case the market crashes by more than 50 % in a day.
+
+At the end of the day we wouldn't recommend such a financial instument in a common buy-and-hold strategy over the long run. There is one-in-four chance to loose money or, even worse, to get rinsed even is the underlying index grows over the long run.
